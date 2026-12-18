@@ -1,0 +1,23 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Node & logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Packaged extension artifacts
+*.crx
+*.pem
+*.zip

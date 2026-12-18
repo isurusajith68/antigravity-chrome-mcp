@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Chrome</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="" class="logo" />
+          <div>
+            <div class="title">Antigravity Chrome</div>
+            <div class="tab-pill" id="tabPill">No active tab</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="clearBtn" class="icon-btn" title="New chat">↺</button>
+          <button id="settingsBtn" class="icon-btn" title="API Settings">⚙</button>
+        </div>
+      </header>
+
+      <div class="bridge-bar" id="bridgeBar">
+        <div class="bridge-status">
+          <span class="dot" id="bridgeDot"></span>
+          <span id="bridgeLabel">Waiting for Antigravity MCP…</span>
+        </div>
+        <div class="bridge-actions">
+          <button id="closeAiTabsBtn" class="btn-takeover" title="Close purple Antigravity AI tabs">Close AI tabs</button>
+          <button id="takeoverBtn" class="btn-takeover" title="Pause Antigravity so you can take over">Pause</button>
+        </div>
+      </div>
+
+      <section id="settingsPanel" class="settings hidden">
+        <div class="settings-row">
+          <label for="providerSelect">AI Provider</label>
+          <select id="providerSelect">
+            <option value="gemini">Google Gemini</option>
+            <option value="claude">Anthropic Claude</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <label for="modelInput">Model</label>
+          <input id="modelInput" type="text" placeholder="gemini-2.5-flash" />
+        </div>
+        <div class="settings-row">
+          <label for="apiKeyInput">API Key (only for standalone side-panel chat)</label>
+          <input id="apiKeyInput" type="password" placeholder="Optional — not needed for Antigravity MCP" />
+        </div>
+        <div class="settings-row">
+          <label for="bridgeTokenInput">MCP Bridge Token (optional)</label>
+          <input id="bridgeTokenInput" type="password" placeholder="Matches ANTIGRAVITY_CHROME_TOKEN" />
+        </div>
+        <div class="settings-row">
+          <label for="blockedDomainsInput">Blocked Domains (comma-separated)</label>
+          <input id="blockedDomainsInput" type="text" placeholder="e.g. bank.com, mail.google.com" />
+        </div>
+        <label class="checkbox-row">
+          <input id="paymentGuardInput" type="checkbox" checked />
+          <span>Payment Guard (auto-pause on checkout &amp; banking pages)</span>
+        </label>
+        <div class="settings-actions">
+          <button id="saveSettingsBtn" class="btn-primary">Save settings</button>
+          <span id="settingsSaved" class="saved-hint"></span>
+        </div>
+      </section>
+
+      <main id="messages" class="messages">
+        <div class="welcome" id="welcomeBox">
+          <h2>Control this tab with AI</h2>
+          <p>Watch the live animated cursor click, fill forms, navigate, and inspect any webpage.</p>
+          <div class="chips">
+            <button class="chip" data-prompt="Summarize what is on this page right now.">Summarize this page</button>
+            <button class="chip" data-prompt="List the main buttons and forms on this page.">Inspect buttons &amp; forms</button>
+            <button class="chip" data-prompt="Open http://localhost:5173/login and tell me what fields are there.">Check localhost:5173</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="composer">
+        <textarea id="promptInput" rows="2" placeholder="Ask Antigravity to inspect or act on this tab…"></textarea>
+        <div class="composer-bar">
+          <span class="status-text" id="statusText">Ready</span>
+          <div class="composer-btns">
+            <button id="stopBtn" class="btn-danger hidden">Stop</button>
+            <button id="sendBtn" class="btn-primary">Send</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="sidepanel.js" type="module"></script>
+  </body>
+</html>
