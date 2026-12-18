@@ -10,8 +10,8 @@ Antigravity Chrome is intentionally **zero-dependency** (pure Chrome Manifest V3
 
 1. Fork and clone the repository:
    ```bash
-   git clone https://github.com/isurusajith68/antigravity-chrome.git
-   cd antigravity-chrome
+   git clone https://github.com/isurusajith68/antigravity-chrome-mcp.git
+   cd antigravity-chrome-mcp
    ```
 2. Load the folder as an unpacked extension in `chrome://extensions` (with **Developer mode** enabled).
 3. After editing `background.js`, `content.js`, or `sidepanel.*`, click the **Reload** icon on the extension card in `chrome://extensions` and refresh your test tab.

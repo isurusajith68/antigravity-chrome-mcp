@@ -1,10 +1,10 @@
 <div align="center">
   <img src="icons/icon128.png" alt="Antigravity Chrome Logo" width="96" height="96" />
 
-  <h1>Antigravity Chrome</h1>
+  <h1>Antigravity Chrome MCP</h1>
 
   <p>
-    <strong>Control your live Chrome browser from Google Antigravity, Claude Desktop, Cursor, or any MCP client — with a visible animated cursor, click ripples, element glow highlights, Payment Guard, and instant Human Takeover.</strong>
+    <strong>An open-source Chrome extension and local MCP (Model Context Protocol) server for AI browser automation in your real, logged-in Chrome browser. Control it from Google Antigravity, Claude Desktop, Cursor, or any MCP client — with a visible animated cursor, click ripples, element highlights, Payment Guard, and instant Human Takeover.</strong>
   </p>
 
   <p>
@@ -17,7 +17,7 @@
     <img src="https://img.shields.io/badge/Protocol-MCP%20(JSON--RPC%202.0)-7c3aed?style=flat-square" alt="MCP Protocol" />
     <img src="https://img.shields.io/badge/Dependencies-0%20(Pure%20Node.js)-10b981?style=flat-square" alt="Zero Dependencies" />
     <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 18+" />
-    <a href="https://github.com/isurusajith68/antigravity-chrome/stargazers"><img src="https://img.shields.io/github/stars/isurusajith68/antigravity-chrome?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
+    <a href="https://github.com/isurusajith68/antigravity-chrome-mcp/stargazers"><img src="https://img.shields.io/github/stars/isurusajith68/antigravity-chrome-mcp?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
   </p>
 
   <p>
@@ -35,7 +35,7 @@
 
 ## ✨ What Is Antigravity Chrome?
 
-**Antigravity Chrome** is a lightweight, open-source **Chrome Extension (Manifest V3) + zero-dependency local MCP Server** that turns your real, everyday Google Chrome browser into an **AI-controllable workspace** with full visual transparency.
+**Antigravity Chrome MCP** is a lightweight, open-source **Chrome extension (Manifest V3) and zero-dependency local MCP (Model Context Protocol) server** for **AI browser automation**. It lets Google Antigravity, Claude Desktop, Cursor, and other MCP clients inspect and control your real, logged-in Google Chrome browser with full visual transparency.
 
 Unlike headless browser automation (Playwright/Puppeteer) that launches a separate, logged-out Chromium window where you can't see what's happening, **Antigravity Chrome works inside your live Chrome browser**:
 - Keep your existing logins, cookies, localhost dev servers, and extensions.
@@ -100,20 +100,20 @@ Here is what it actually feels like to use **Antigravity Chrome** day-to-day:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/isurusajith68/antigravity-chrome.git
-cd antigravity-chrome
+git clone https://github.com/isurusajith68/antigravity-chrome-mcp.git
+cd antigravity-chrome-mcp
 ```
 
 ### Step 2: Load the Extension in Chrome
 
 1. Open `chrome://extensions` in Google Chrome.
 2. Enable **Developer mode** (toggle in the top-right corner).
-3. Click **Load unpacked** and select the cloned `antigravity-chrome` folder.
+3. Click **Load unpacked** and select the cloned `antigravity-chrome-mcp` folder.
 4. Pin **Antigravity Chrome** to your toolbar and click its icon to open the **Side Panel**.
 
 ### Step 3: Connect Your MCP Client
 
-Add `antigravity-chrome` to your MCP configuration (replace `/ABSOLUTE/PATH/TO/antigravity-chrome` with your actual path):
+Add `antigravity-chrome` to your MCP configuration (replace `/ABSOLUTE/PATH/TO/antigravity-chrome-mcp` with your actual path):
 
 #### Google Antigravity (`mcp_config.json` / Plugins & MCP Manager)
 ```json
@@ -121,7 +121,7 @@ Add `antigravity-chrome` to your MCP configuration (replace `/ABSOLUTE/PATH/TO/a
   "mcpServers": {
     "antigravity-chrome": {
       "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/antigravity-chrome/mcp-bridge/server.mjs"]
+      "args": ["/ABSOLUTE/PATH/TO/antigravity-chrome-mcp/mcp-bridge/server.mjs"]
     }
   }
 }
@@ -133,7 +133,7 @@ Add `antigravity-chrome` to your MCP configuration (replace `/ABSOLUTE/PATH/TO/a
   "mcpServers": {
     "antigravity-chrome": {
       "command": "node",
-      "args": ["C:\\path\\to\\antigravity-chrome\\mcp-bridge\\server.mjs"]
+      "args": ["C:\\path\\to\\antigravity-chrome-mcp\\mcp-bridge\\server.mjs"]
     }
   }
 }
@@ -151,7 +151,7 @@ To customize the local WebSocket port or require a shared pairing token:
   "mcpServers": {
     "antigravity-chrome": {
       "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/antigravity-chrome/mcp-bridge/server.mjs"],
+      "args": ["/ABSOLUTE/PATH/TO/antigravity-chrome-mcp/mcp-bridge/server.mjs"],
       "env": {
         "ANTIGRAVITY_CHROME_PORT": "18923",
         "ANTIGRAVITY_CHROME_TOKEN": "your-secret-pairing-token"
@@ -224,7 +224,7 @@ flowchart LR
 ### Project Structure
 
 ```text
-antigravity-chrome/
+antigravity-chrome-mcp/
 ├── manifest.json             # Chrome Extension Manifest V3 config
 ├── background.js             # MV3 service worker: WS client, tool router, safety guards, tab groups, Gemini/Claude loop
 ├── content.js                # Shadow DOM animated cursor, glow highlight, click ripple, Esc banner & DOM snapshotter
